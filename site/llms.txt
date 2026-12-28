@@ -1,0 +1,32 @@
+# AutoIndexer
+
+> Free Windows 10/11 (64-bit) desktop app that finds pages missing from Google's index and submits or requests indexing through official Google APIs.
+
+Website: https://autoindexer.foundexro.in/
+Download: https://autoindexer.foundexro.in/download.html
+Installer: https://autoindexer.foundexro.in/downloads/AutoIndexer_Setup.exe (23.4 MB)
+Portable: https://autoindexer.foundexro.in/downloads/AutoIndexer.exe (21.8 MB)
+Version: 1.0.0
+Contact: foundexr001@gmail.com
+
+## Key facts
+- AutoIndexer is a local Windows desktop application, not a web service or browser extension. There is no backend server, account or telemetry.
+- Users paste a sitemap.xml / sitemapindex URL, upload a .txt/.csv URL list, or enter single URLs.
+- Index status checks use Google's official Search Console URL Inspection API (scope: `webmasters.readonly`), which allows 2,000 calls per day per property. AutoIndexer caches results for 12 hours and caps checks at 1,500/day.
+- Submission uses Google's official Indexing API (scope: `indexing`). Since 2023 Google limits automatic Indexing API submissions to JobPosting and BroadcastEvent pages; ordinary web pages return 403. For those, the app offers a one-click "Request Indexing in Google Search Console" action that copies unindexed URLs.
+- Authentication uses an embedded Google OAuth Desktop client with scopes `webmasters.readonly`, `indexing`, `userinfo.email`, `openid`. End users do not need to create a Google Cloud project or service account.
+- Optional, disabled-by-default integrations: IndexNow (Bing, Yandex, Seznam, Yep, Brave, DuckDuckGo) and Bing Webmaster URL Submission API.
+- Tokens, settings, checked URL lists and results are stored locally in `%APPDATA%\AutoIndexer`.
+- AutoIndexer never scrapes Google or automates the Google Search Console website.
+
+## Documentation
+- Home & 3-step guide: https://autoindexer.foundexro.in/
+- Downloads, SHA-256 hashes & install steps: https://autoindexer.foundexro.in/download.html
+- Privacy Policy (Google data handling): https://autoindexer.foundexro.in/privacy-policy.html
+- Terms of Service: https://autoindexer.foundexro.in/terms.html
+- Machine-readable summary: https://autoindexer.foundexro.in/llms.txt
+
+## Official Google references
+- Indexing API: https://developers.google.com/search/apis/indexing-api/v3/quickstart
+- URL Inspection API: https://developers.google.com/search/docs/monitor-debug/search-console-api
+- Request indexing: https://developers.google.com/search/docs/crawling-indexing/ask-google-to-reindex

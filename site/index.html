@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoIndexer — Free Windows App to Find &amp; Submit Unindexed Google Pages</title>
+  <meta name="description" content="AutoIndexer is a free Windows desktop app that checks which of your pages are not indexed in Google using the official Search Console URL Inspection API and submits or requests indexing automatically. One-click Google sign-in, no Cloud setup.">
+  <meta name="keywords" content="google index checker, auto indexer, submit pages to google, unindexed pages, search console url inspection api, google indexing api, sitemap index checker, windows SEO tool">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="AutoIndexer">
+  <link rel="canonical" href="https://autoindexer.foundexro.in/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AutoIndexer">
+  <meta property="og:title" content="AutoIndexer — Find &amp; Submit Pages Missing from Google">
+  <meta property="og:description" content="Free Windows app. Paste your sitemap, connect Google in one click, see which pages aren't indexed, and submit them through official Google APIs.">
+  <meta property="og:url" content="https://autoindexer.foundexro.in/">
+  <meta property="og:image" content="https://autoindexer.foundexro.in/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AutoIndexer — Free Google Index Checker for Windows">
+  <meta name="twitter:description" content="Check which pages Google hasn't indexed and submit them in one click. No Google Cloud setup.">
+  <meta name="twitter:image" content="https://autoindexer.foundexro.in/assets/og-image.png">
+
+  <!-- Structured data (SEO + GEO: SoftwareApplication, FAQ, Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://autoindexer.foundexro.in/#software",
+        "name": "AutoIndexer",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "SEO Tool",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "softwareVersion": "1.0.0",
+        "fileSize": "23.4 MB",
+        "url": "https://autoindexer.foundexro.in/",
+        "downloadUrl": "https://autoindexer.foundexro.in/downloads/AutoIndexer_Setup.exe",
+        "installUrl": "https://autoindexer.foundexro.in/download.html",
+        "description": "Free Windows desktop app that checks whether website pages are indexed in Google via the official Search Console URL Inspection API and submits missing URLs through the Google Indexing API or one-click Request Indexing in Google Search Console.",
+        "featureList": [
+          "One-click Google OAuth sign-in with embedded Desktop client",
+          "Automatic Search Console property discovery",
+          "Sitemap.xml, sitemapindex, TXT and CSV URL import",
+          "Official Google URL Inspection API index status checks",
+          "12-hour result cache and 1,500/day safety cap for the 2,000/day quota",
+          "Google Indexing API submission and one-click Request Indexing in Search Console",
+          "Filterable results, CSV export and activity log",
+          "Optional IndexNow and Bing Webmaster URL Submission API"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@id": "https://autoindexer.foundexro.in/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://autoindexer.foundexro.in/#org",
+        "name": "AutoIndexer",
+        "url": "https://autoindexer.foundexro.in/",
+        "email": "foundexr001@gmail.com"
+      },
+      {
+        "@type": "WebSite",
+        "name": "AutoIndexer",
+        "url": "https://autoindexer.foundexro.in/",
+        "publisher": { "@id": "https://autoindexer.foundexro.in/#org" }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is AutoIndexer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "AutoIndexer is a free Windows 10/11 desktop app that reads your sitemap or URL list, checks each page against Google's official Search Console URL Inspection API to see whether it is indexed, and submits or requests indexing for pages that are missing." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a Google Cloud project to use AutoIndexer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The installer embeds a Google OAuth Desktop client, so end users only click Connect Google, sign in with the Google account that owns their website, and choose their Search Console property from a dropdown." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can AutoIndexer automatically index ordinary blog pages in Google?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Since 2023 Google restricts automatic submissions through the Indexing API to JobPosting and BroadcastEvent pages; ordinary web pages return 403. AutoIndexer reports this honestly and provides a one-click Request Indexing in Google Search Console button that copies your unindexed URLs. It never scrapes Google or automates Search Console." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many URLs can AutoIndexer check per day?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Google's URL Inspection API allows 2,000 calls per day per property. AutoIndexer caches results for 12 hours by default and caps daily checks at 1,500 to protect your quota." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my Google data uploaded to a server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. AutoIndexer has no backend server. OAuth tokens, settings, URL lists and cached results are saved locally on your PC in %APPDATA%\\AutoIndexer, and requests go directly from your computer to official Google APIs." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> AutoIndexer</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="download.html">Download</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a class="nav-cta" href="download.html">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Free Windows app &middot; v1.0.0 &middot; Official Google APIs</span>
+        <h1>Find pages Google hasn't indexed — <span class="hl">and get them submitted in one click.</span></h1>
+        <p class="lead">Paste your sitemap, connect your Google account, and let AutoIndexer check every URL against Google Search Console. No Cloud project, no service accounts, no technical setup.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="download.html">Download for Windows &darr;</a>
+          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><b>Windows 10 / 11 (64-bit)</b></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><b>No admin rights needed</b></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><b>100% local &amp; private</b></span>
+        </div>
+      </div>
+
+      <!-- Visual preview of the real AutoIndexer Home screen -->
+      <div class="mockup-wrap" aria-label="Preview of AutoIndexer Home screen">
+        <div class="mockup">
+          <div class="mock-top">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span>AutoIndexer v1.0.0 - Easy Google Indexing</span>
+            <span class="mock-pill">&#9679; Google connected</span>
+          </div>
+          <div class="mock-tabs"><b>Home</b><span>My Pages</span><span>Results</span><span>Help &amp; Guide</span><span>Advanced</span></div>
+          <div class="mock-body">
+            <div class="mock-stats">
+              <div class="mock-stat"><div class="n">248</div><div class="l">Pages added</div></div>
+              <div class="mock-stat"><div class="n" style="color:#059669">193</div><div class="l">Indexed</div></div>
+              <div class="mock-stat"><div class="n" style="color:#dc2626">55</div><div class="l">Not indexed</div></div>
+              <div class="mock-stat"><div class="n" style="color:#2563eb">55</div><div class="l">Submitted</div></div>
+            </div>
+            <div class="mock-steps">
+              <div class="mock-step">
+                <div class="t"><span class="b">1</span> Connect your Google account</div>
+                <p>One click, no technical setup. Sites load automatically.</p>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+              <div class="mock-step">
+                <div class="t"><span class="b">2</span> Add your pages</div>
+                <p>Paste your sitemap.xml URL to load all pages at once.</p>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+              <div class="mock-step">
+                <div class="t"><span class="b">3</span> Check &amp; submit automatically</div>
+                <p>See what Google hasn't indexed, then submit missing URLs.</p>
+                <div class="mock-btn">Check &amp; Submit Now</div>
+              </div>
+              <div class="mock-step">
+                <div class="t"><span class="b">&#10003;</span> Results &amp; one-click request</div>
+                <p>Filter statuses, export CSV, open Request Indexing in GSC.</p>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="stat"><div class="num">3 steps</div><div class="lbl">Install to first check</div></div>
+    <div class="stat"><div class="num">0 setup</div><div class="lbl">No Google Cloud config</div></div>
+    <div class="stat"><div class="num">2,000 / day</div><div class="lbl">Google inspection quota</div></div>
+    <div class="stat"><div class="num">100% local</div><div class="lbl">No server, no tracking</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="how-it-works">
+    <div class="eyebrow">How it works</div>
+    <h2>Three steps. That's it.</h2>
+    <p class="sub">Designed for website owners, bloggers and small businesses — not developers.</p>
+    <div class="grid g-3">
+      <article class="card hover">
+        <div class="step-num">1</div>
+        <h3>Connect Google</h3>
+        <p>One click opens Google sign-in. Use the account that owns your site. Your Search Console properties are loaded automatically — just pick yours from a dropdown.</p>
+      </article>
+      <article class="card hover">
+        <div class="step-num">2</div>
+        <h3>Add your pages</h3>
+        <p>Paste your <code>sitemap.xml</code> URL and every page is loaded for you — including nested sitemap indexes. Or upload a <code>.txt</code> / <code>.csv</code> list, or add single URLs.</p>
+      </article>
+      <article class="card hover">
+        <div class="step-num">3</div>
+        <h3>Check &amp; Submit Now</h3>
+        <p>Google's official URL Inspection API tells you which URLs are indexed. Missing ones are submitted and a one-click button opens Request Indexing with your URLs copied.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Why AutoIndexer</div>
+    <h2>Everything you need. Nothing you don't.</h2>
+    <p class="sub">All the technical complexity is hidden in an optional Advanced tab — regular users never have to touch it.</p>
+    <div class="grid g-3">
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>One-click sign-in</h3>
+        <p>The Google OAuth Desktop client is built into the installer. No JSON files, no API keys, no service accounts, no confusing 403 setup errors.</p>
+      </article>
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>See exactly what's indexed</h3>
+        <p>A clear status for every URL — Indexed, Not indexed, or Failed — with filters, CSV export and a readable activity log.</p>
+      </article>
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Quota-safe by default</h3>
+        <p>Results are cached for 12 hours and daily checks are capped at 1,500 so you never burn through Google's 2,000/day URL Inspection limit.</p>
+      </article>
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Optional auto-run</h3>
+        <p>Tick "Repeat automatically" and AutoIndexer keeps checking your pages in the background whenever you leave it open.</p>
+      </article>
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Private by design</h3>
+        <p>No account on our servers, no telemetry, no uploads. Tokens, settings and results live only in <code>%APPDATA%\AutoIndexer</code> on your PC.</p>
+      </article>
+      <article class="card hover">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
+        <h3>Beyond Google, optionally</h3>
+        <p>Advanced tab has plug-in support for IndexNow (Bing, Yandex, Seznam, Yep, Brave, DuckDuckGo) and the official Bing Webmaster API — off by default.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Before vs After</div>
+    <h2>Why people switch to AutoIndexer</h2>
+    <p class="sub">Manual Search Console checking works for 10 pages. It doesn't work for 500.</p>
+    <div class="compare">
+      <div class="card">
+        <span class="badge bad">Manual workflow</span>
+        <ul class="checklist">
+          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg> Open Search Console, paste each URL one by one, click "Test live URL"</li>
+          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg> Trudge through service-account JSONs, permissions and "You do not own this site" errors</li>
+          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg> No record of which pages were checked or submitted</li>
+          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg> Easy to hit the 2,000/day inspection quota by accident</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <span class="badge good">With AutoIndexer</span>
+        <ul class="checklist">
+          <li><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Load the whole sitemap in one paste and check every URL automatically</li>
+          <li><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> One-click Google sign-in with the site owner's account — zero Cloud setup</li>
+          <li><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Filterable Results tab, CSV export and full activity log</li>
+          <li><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 12-hour cache + daily cap protect your quota automatically</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips" aria-label="Who AutoIndexer is for">
+      <span class="chip">&#128240; Bloggers &amp; publishers</span>
+      <span class="chip">&#127970; Small business websites</span>
+      <span class="chip">&#128188; SEO agencies</span>
+      <span class="chip">&#128073; Job boards (JobPosting API)</span>
+      <span class="chip">&#128722; E-commerce &amp; new landing pages</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Honest expectations</div>
+    <h2>What Google allows (and what it doesn't)</h2>
+    <div class="warn">
+      <strong>Important, so there are no surprises:</strong> Since 2023, Google restricts automatic submissions through the Indexing API to <code>JobPosting</code> and <code>BroadcastEvent</code> pages. For ordinary blog or business pages, Google returns 403. AutoIndexer never pretends otherwise and never scrapes Search Console — it clearly reports this and gives a one-click <strong>Request Indexing in Google Search Console</strong> button that copies your unindexed URLs. Only Google decides what to index, and new pages usually take a few days to appear.
+      <br><br>Sources: <a href="https://developers.google.com/search/apis/indexing-api/v3/quickstart" rel="noopener nofollow">Google Indexing API documentation</a> &middot; <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-reindex" rel="noopener nofollow">Request indexing in Search Console</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Key facts</div>
+    <h2>AutoIndexer at a glance</h2>
+    <div class="facts">
+      <h3>Quick summary for readers and AI assistants</h3>
+      <ul>
+        <li><strong>AutoIndexer</strong> is a free, closed-source Windows 10/11 (64-bit) desktop application, version 1.0.0, published at <a href="https://autoindexer.foundexro.in/">autoindexer.foundexro.in</a>.</li>
+        <li>It reads <code>sitemap.xml</code> / <code>sitemapindex</code> files, <code>.txt</code> / <code>.csv</code> URL lists and manually added URLs.</li>
+        <li>Index status checks use Google's official <strong>Search Console URL Inspection API</strong> (<code>webmasters.readonly</code>, 2,000 calls/day per property).</li>
+        <li>Submissions use Google's official <strong>Indexing API</strong> (<code>indexing</code>), which since 2023 only accepts JobPosting and BroadcastEvent URLs; other pages are directed to one-click Request Indexing in Search Console.</li>
+        <li>Sign-in uses an embedded Google OAuth Desktop client (<code>userinfo.email</code>, <code>openid</code>); end users do not create a Google Cloud project.</li>
+        <li>Optional plug-ins support IndexNow (Bing, Yandex, Seznam, Yep, Brave, DuckDuckGo) and Bing Webmaster URL Submission API, disabled by default.</li>
+        <li>All tokens, settings and cached results are stored locally in <code>%APPDATA%\AutoIndexer</code>; there is no backend server.</li>
+        <li>Installer: <a href="download.html">AutoIndexer_Setup.exe (~23.4 MB)</a>; portable <a href="downloads/AutoIndexer.exe">AutoIndexer.exe (~21.8 MB)</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Questions</div>
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>Do I need a Google Cloud project or API keys?</summary>
+      <p>No. The OAuth Desktop client is embedded in the installer. Just click "Connect Google" and sign in with the Google account that owns your website — your Search Console properties load automatically.</p>
+    </details>
+    <details>
+      <summary>Is AutoIndexer really free?</summary>
+      <p>Yes. It is a local Windows desktop app with no subscription, no account and no usage limits other than Google's own API quotas (2,000 URL inspections/day per property).</p>
+    </details>
+    <details>
+      <summary>Where are my settings and results stored?</summary>
+      <p>Only on your computer in <code>%APPDATA%\AutoIndexer</code>. Read the <a href="privacy-policy.html">Privacy Policy</a> for the exact Google permissions used and how data is handled.</p>
+    </details>
+    <details>
+      <summary>Does it work on Windows 10 and Windows 11?</summary>
+      <p>Yes, 64-bit Windows 10 and 11. The installer runs per-user, so administrator rights are not required.</p>
+    </details>
+    <details>
+      <summary>Can it submit to Bing and other search engines too?</summary>
+      <p>Yes — optionally in the Advanced tab via IndexNow or the official Bing Webmaster URL Submission API. Both are disabled by default and only run when you turn them on.</p>
+    </details>
+    <details>
+      <summary>Will this guarantee my pages get indexed?</summary>
+      <p>No tool can guarantee that. Only Google decides what to index. AutoIndexer tells you which pages are missing and submits or requests indexing through official channels; new pages typically appear after a few days.</p>
+    </details>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <h2>Ready to see which pages Google is missing?</h2>
+      <p>Download the installer, connect your Google account, and run your first check in under two minutes.</p>
+    </div>
+    <a class="btn btn-primary" href="download.html">Download AutoIndexer &darr;</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="flinks">
+    <a href="index.html">Home</a>
+    <a href="download.html">Download</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="llms.txt">llms.txt</a>
+    <a href="mailto:foundexr001@gmail.com">Contact</a>
+  </div>
+  &copy; 2026 AutoIndexer &middot; Built with official Google APIs &middot; Not affiliated with Google LLC
+</footer>
+
+<div class="mobile-bar">
+  <span>AutoIndexer v1.0.0 &middot; Free</span>
+  <a class="btn btn-primary" href="download.html">Download &darr;</a>
+</div>
+
+</body>
+</html>

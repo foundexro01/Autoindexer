@@ -1,0 +1,22 @@
+# Secrets — never commit the real OAuth client (contains client_secret)
+assets/oauth_client.json
+*oauth_client*.json
+!assets/oauth_client.example.json
+oauth_token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller / local build output
+dist/
+build/
+*.spec
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

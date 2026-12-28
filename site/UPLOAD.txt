@@ -1,0 +1,78 @@
+=====================================================================
+AutoIndexer website - deploy to Vercel at https://autoindexer.foundexro.in/
+=====================================================================
+
+FILES IN THIS FOLDER (ready to deploy as-is):
+  index.html                     Premium home page: mockup, benefits, comparison, FAQ, JSON-LD
+  download.html                  Installer + portable download, SHA-256, install steps
+  privacy-policy.html            Google OAuth verification privacy policy
+  terms.html                     Terms of Service
+  assets/style.css               Shared premium stylesheet
+  assets/favicon.svg             Brand favicon
+  assets/og-image.png            Social share preview (1200x630)
+  downloads/AutoIndexer_Setup.exe  Installer (~23.4 MB)
+  downloads/AutoIndexer.exe        Portable EXE (~21.8 MB)
+  robots.txt                     Search engine crawl directives
+  sitemap.xml                    XML sitemap for Google/Bing indexing
+  llms.txt                       GEO: concise facts for AI search assistants
+  vercel.json                    Security headers (no URL rewriting)
+
+Resulting public URLs:
+  https://autoindexer.foundexro.in/
+  https://autoindexer.foundexro.in/download.html
+  https://autoindexer.foundexro.in/privacy-policy.html
+  https://autoindexer.foundexro.in/terms.html
+  https://autoindexer.foundexro.in/robots.txt
+  https://autoindexer.foundexro.in/sitemap.xml
+  https://autoindexer.foundexro.in/llms.txt
+
+---------------------------------------------------------------------
+1) DEPLOY TO VERCEL
+---------------------------------------------------------------------
+Option A - Vercel CLI (fastest):
+    npm i -g vercel
+    cd "D:\New folder (2)\AutoIndexer\site"
+    vercel --prod
+
+Option B - Dashboard:
+    vercel.com -> Add New -> Project -> Import Git repo (or drag-drop this folder)
+    Deploy, then Settings -> Domains -> Add: autoindexer.foundexro.in
+    At your DNS provider add:  CNAME  autoindexer  ->  cname.vercel-dns.com
+
+Note: if you later rebuild the EXE, copy the new files into downloads/ and
+      update the SHA-256 hashes in download.html.
+
+---------------------------------------------------------------------
+2) GOOGLE SEARCH CONSOLE - VERIFY THE ROOT DOMAIN
+---------------------------------------------------------------------
+Google asks to verify the TOP PRIVATE DOMAIN: foundexro.in
+(subdomain autoindexer.foundexro.in is covered automatically).
+  - Search Console -> Add Property -> DOMAIN -> foundexro.in
+  - Add the DNS TXT record it gives you at the root of foundexro.in
+  - IMPORTANT: use the SAME Google account that is Owner/Editor of your
+    Google Cloud project, otherwise verification does not count.
+  - If foundexro.in is already verified as a Domain property, skip this.
+
+---------------------------------------------------------------------
+3) GOOGLE CLOUD CONSOLE - BRANDING & PUBLISH
+---------------------------------------------------------------------
+Open: https://console.cloud.google.com/auth/branding?project=YOUR_PROJECT_ID
+
+  Authorized domains:           foundexro.in     (ADD FIRST)
+  Application home page:        https://autoindexer.foundexro.in/
+  Application privacy policy:   https://autoindexer.foundexro.in/privacy-policy.html
+  Application terms of service: https://autoindexer.foundexro.in/terms.html
+  User support email:           foundexr001@gmail.com
+  Developer contact:            foundexr001@gmail.com
+
+Then:
+  1. Verify Branding -> Publish branding
+  2. Verification Center -> Data access -> submit sensitive-scope justification
+     (webmasters.readonly, indexing) + an UNLISTED YouTube demo video showing:
+       - the consent screen with your App Name
+       - the client_id in the browser address bar
+       - the app loading Search Console sites, checking index status, submitting
+  3. OAuth consent screen -> Publishing status -> Publish App (In Production)
+
+Review can take up to ~10 days. Once verified, no Test users list is needed
+and any Google account can sign in.
